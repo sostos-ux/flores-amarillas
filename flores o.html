@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 🌻</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.frase {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  text-align: center;
+  color: #FFD700;
+  font-size: 28px;
+}
+
+.flor {
+  position: absolute;
+  bottom: -50px;
+  font-size: 30px;
+  animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="frase"> Dicen que las flores amarillas representan felicidad… y tú llenas la vida de felicidad 🌻💛</div>
+
+<script>
+function crearFlor() {
+  const flor = document.createElement("div");
+  flor.classList.add("flor");
+  flor.innerHTML = "🌻";
+  flor.style.left = Math.random() * 100 + "vw";
+  flor.style.animationDuration = (3 + Math.random() * 3) + "s";
+  document.body.appendChild(flor);
+
+  setTimeout(() => {
+    flor.remove();
+  }, 5000);
+}
+
+setInterval(crearFlor, 300);
+</script>
+
+</body>
+</html>
